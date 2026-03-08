@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>FactoryUI</title>
+</head>
+<body>
+  <div class="workspace">
+    <div></div>
+    <canvas></canvas>
+  </div>
+
+  <script>
+    class Node {
+      constructor() {
+        this.name = 'DefaultName';
+        this.body = document.createElement('div');
+        this.body.classList.add('node');
+      }
+    }
+
+    const wrkspc_div = document.querySelector('.workspace div');
+
+    let node = new Node();
+
+    wrkspc_div.append(node.body);
+
+    console.dir(node);
+  </script>
+</body>
+</html>

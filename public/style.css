@@ -2,6 +2,15 @@
 
 :root {
   --menubar-height: 30px;
+
+  --menubar-bg: #1e1e1e;
+  --menubar-hover-bg: #3c3c3c;
+  --menubar-active-bg: #094771;
+
+  --menubar-text-color: #cccccc;
+  --menubar-text-hover: #ffffff;
+
+  --btn-radius: 7px;
 }
 
 * {
@@ -13,15 +22,19 @@ body {
   font-family: system-ui, -apple-system, sans-serif;
 
   width: 100%;
-  min-height: 100vh;
+  height: 100vh;
   overflow: hidden;
+
+  display: flex;
+  flex-direction: column;
 }
 
 .menubar {
   width: 100%;
   height: var(--menubar-height);
 
-  background-color: gray;
+  background-color: var(--menubar-bg);
+  color: var(--menubar-text-color);
 
   display: flex;
   align-items: center;
@@ -30,28 +43,49 @@ body {
   box-sizing: border-box;
 
   -webkit-app-region: drag;
+
+  user-select: none;
+
+  flex: 0 0 auto;
 }
 
 .menubar button {
-  /* Cleaning default button styles */
+  /* Clearing default button styles */
   background: none;
   border: none;
-  padding: 0;
-  margin: 0;
   cursor: default;
   font: inherit;
+  color: inherit;
   outline: none;
 
   -webkit-app-region: no-drag;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  transition: all 0.3s;
+}
+.menubar button:hover {
+  background-color: var(--menubar-hover-bg);
+  color: var(--menubar-text-hover);
 }
 
 .menubar .functions {
   margin-right: auto;
 
+  height: 100%;
+
   display: flex;
 
   align-items: center;
   justify-content: center;
+}
+.menubar .func {
+  line-height: calc(var(--menubar-height) - 5px);
+  padding: 0 8px;
+
+  border-radius: var(--btn-radius);
 }
 
 .menubar .window-controls {
@@ -69,18 +103,17 @@ body {
   height: calc(var(--menubar-height) - 5px);
 
   border-radius: 50%;
-
-  display: flex;
-  justify-content: center;
-  align-items: center;
-
-  transition: all 0.3s;
-}
-.menubar .ctrl:hover {
-  background-color: darkgray;
 }
 
 .codicon {
   font-size: 16px;
   display: inline-block;
+}
+
+.app-content {
+  width: 100%;
+  margin: 0 auto;
+  flex: 1 1 auto;
+
+  background-color: gray;
 }

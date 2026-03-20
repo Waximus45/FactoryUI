@@ -11,9 +11,9 @@
   <header class="menubar">
     <!-- Function buttons -->
     <div class="functions">
-      <button class="func" id="file">File</button>
-      <button class="func" id="edit">Edit</button>
-      <button class="func" id="view">View</button>
+      <button class="func-btn" id="file">File</button>
+      <button class="func-btn" id="edit">Edit</button>
+      <button class="func-btn" id="view">View</button>
     </div>
 
     <div id="window-title">
@@ -21,13 +21,15 @@
     </div>
 
     <!-- Window control buttons -->
-    <div class="window-controls">
-      <button class="ctrl" id="minimize"><i class="codicon codicon-chrome-minimize"></i></button>
-      <button class="ctrl" id="maximize"><i class="codicon codicon-chrome-maximize"></i></button>
-      <button class="ctrl" id="close"><i class="codicon codicon-chrome-close"></i></button>
+    <div class="controls">
+      <button class="ctrl-btn" id="minimize"><i class="codicon codicon-chrome-minimize"></i></button>
+      <button class="ctrl-btn" id="maximize"><i class="codicon codicon-chrome-maximize"></i></button>
+      <button class="ctrl-btn close" id="close"><i class="codicon codicon-chrome-close"></i></button>
     </div>
   </header>
   
   <main class="app-content"></main>
+
+  <script type="module" src="./index.js"></script>
 </body>
 </html>

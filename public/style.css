@@ -81,14 +81,14 @@ body {
   align-items: center;
   justify-content: center;
 }
-.menubar .func {
+.menubar .func-btn {
   line-height: calc(var(--menubar-height) - 5px);
   padding: 0 8px;
 
   border-radius: var(--btn-radius);
 }
 
-.menubar .window-controls {
+.menubar .controls {
   margin-left: auto;
 
   height: 100%;
@@ -98,7 +98,7 @@ body {
   align-items: center;
   justify-content: center;
 }
-.menubar .ctrl {
+.menubar .ctrl-btn {
   width: calc(var(--menubar-height) - 5px);
   height: calc(var(--menubar-height) - 5px);
 

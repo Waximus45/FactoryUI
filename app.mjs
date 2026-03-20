@@ -3,7 +3,11 @@ import path from 'path';
 
 import { createWindow } from './src/mainwindow.js';
 
-process.root = path.join(import.meta.dirname);
+global.path = {
+  root:   path.join(import.meta.dirname),
+  src:    path.join(import.meta.dirname, 'src'),
+  public: path.join(import.meta.dirname, 'public')
+};
 
 Menu.setApplicationMenu(null);
 

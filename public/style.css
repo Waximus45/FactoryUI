@@ -1,18 +1,5 @@
 @import url("../node_modules/@vscode/codicons/dist/codicon.css");
 
-:root {
-  --menubar-height: 30px;
-
-  --menubar-bg: #1e1e1e;
-  --menubar-hover-bg: #3c3c3c;
-  --menubar-active-bg: #094771;
-
-  --menubar-text-color: #cccccc;
-  --menubar-text-hover: #ffffff;
-
-  --btn-radius: 7px;
-}
-
 * {
   margin: 0;
   padding: 0;
@@ -27,14 +14,16 @@ body {
 
   display: flex;
   flex-direction: column;
+
+  background: var(--editor-background);
 }
 
-.menubar {
+.titlebar {
   width: 100%;
-  height: var(--menubar-height);
+  height: var(--titlebar-height, 30px);
 
-  background-color: var(--menubar-bg);
-  color: var(--menubar-text-color);
+  background-color: var(--title-bar-active-background);
+  color: var(--title-bar-active-foreground);
 
   display: flex;
   align-items: center;
@@ -49,7 +38,7 @@ body {
   flex: 0 0 auto;
 }
 
-.menubar button {
+.titlebar button {
   /* Clearing default button styles */
   background: none;
   border: none;
@@ -66,12 +55,12 @@ body {
 
   transition: all 0.3s;
 }
-.menubar button:hover {
-  background-color: var(--menubar-hover-bg);
-  color: var(--menubar-text-hover);
+.titlebar button:hover {
+  background-color: var(--title-bar-hover-background);
+  color: var(--title-bar-hover-foreground);
 }
 
-.menubar .functions {
+.titlebar .functions {
   margin-right: auto;
 
   height: 100%;
@@ -81,14 +70,14 @@ body {
   align-items: center;
   justify-content: center;
 }
-.menubar .func-btn {
-  line-height: calc(var(--menubar-height) - 5px);
+.titlebar .func-btn {
+  line-height: calc(var(--titlebar-height, 30px) - 5px);
   padding: 0 8px;
 
-  border-radius: var(--btn-radius);
+  border-radius: var(--title-bar-selection-border-radius, 0px);
 }
 
-.menubar .controls {
+.titlebar .controls {
   margin-left: auto;
 
   height: 100%;
@@ -98,11 +87,14 @@ body {
   align-items: center;
   justify-content: center;
 }
-.menubar .ctrl-btn {
-  width: calc(var(--menubar-height) - 5px);
-  height: calc(var(--menubar-height) - 5px);
+.titlebar .ctrl-btn {
+  width: calc(var(--titlebar-height, 30px) - 5px);
+  height: calc(var(--titlebar-height, 30px) - 5px);
 
   border-radius: 50%;
+}
+.titlebar .close:hover {
+  background: #e81123;
 }
 
 .codicon {
@@ -110,10 +102,63 @@ body {
   display: inline-block;
 }
 
+/* Application content */
 .app-content {
   width: 100%;
   margin: 0 auto;
   flex: 1 1 auto;
 
-  background-color: gray;
+  display: flex;
+}
+
+.panel {
+  flex: 1 1 0;
+  min-width: 50px;
+  min-height: 50px;
+}
+
+/* Panel splitter styles */
+.panel.splitter {
+  display: flex;
+}
+.panel.splitter.horizontal {
+  flex-direction: row;
+}
+.panel.splitter.vertical {
+  flex-direction: column;
+}
+
+/* Splitter resizer */
+.splitter>.resizer {
+  --line-bg: #2b2b2b;
+  --resizer-bg: transparent;
+
+  background: var(--line-bg);
+  position: relative;
+  z-index: 10;
+}
+.splitter.horizontal>.resizer {
+  width: 1px;
+}
+.splitter.vertical>.resizer {
+  height: 1px;
+}
+.splitter>.resizer::after {
+  content: '';
+  position: absolute;
+
+  background: var(--resizer-bg);
+  transition: background 0.2s;
+
+  --offset: calc((1px - var(--resizer-size)) / 2);
+}
+.splitter.horizontal>.resizer::after {
+  top: 0; bottom: 0;
+  left: var(--offset);
+  right: var(--offset);
+}
+.splitter.vertical>.resizer::after {
+  left: 0; right: 0;
+  top: var(--offset);
+  bottom: var(--offset);
 }

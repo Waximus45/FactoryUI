@@ -5,15 +5,16 @@
   
   <title>FactoryUI</title>
 
-  <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="./src/styles/main.css">
 </head>
 <body>
-  <header class="menubar">
+  <header class="titlebar">
     <!-- Function buttons -->
-    <div class="functions">
-      <button class="func-btn" id="file">File</button>
-      <button class="func-btn" id="edit">Edit</button>
-      <button class="func-btn" id="view">View</button>
+    <div class="menubar">
+      <button class="menu-item" id="file">File</button>
+      <button class="menu-item" id="edit">Edit</button>
+      <button class="menu-item" id="view">View</button>
+      <button class="menu-item" id="help">Help</button>
     </div>
 
     <div id="window-title">
@@ -21,15 +22,65 @@
     </div>
 
     <!-- Window control buttons -->
-    <div class="controls">
-      <button class="ctrl-btn" id="minimize"><i class="codicon codicon-chrome-minimize"></i></button>
-      <button class="ctrl-btn" id="maximize"><i class="codicon codicon-chrome-maximize"></i></button>
-      <button class="ctrl-btn close" id="close"><i class="codicon codicon-chrome-close"></i></button>
+    <div class="window-controls">
+      <button class="control-btn" id="minimize"><i class="codicon codicon-chrome-minimize"></i></button>
+      <button class="control-btn" id="maximize"><i class="codicon codicon-chrome-maximize"></i></button>
+      <button class="control-btn close" id="close"><i class="codicon codicon-chrome-close"></i></button>
     </div>
   </header>
   
-  <main class="app-content"></main>
+  <main class="app-content" id="app">
+    <!-- <div class="panel splitter horizontal">
+      <div class="panel splitter vertical">
+        <div class="panel">
+          Panel 1
+        </div>
+        <div class="resizer"></div>
 
-  <script type="module" src="./index.js"></script>
+        <div class="panel">
+          Panel 2
+        </div>
+        <div class="resizer"></div>
+
+        <div class="panel">
+          Panel 3
+        </div>
+      </div>
+      <div class="resizer"></div>
+      
+      <div class="panel">
+        Panel 1
+      </div>
+      <div class="resizer"></div>
+
+      <div class="panel">
+        Panel 2
+      </div>
+      <div class="resizer"></div>
+
+      <div class="panel splitter vertical">
+        <div class="panel">
+          Panel 1
+        </div>
+        <div class="resizer"></div>
+
+        <div class="panel">
+          Panel 2
+        </div>
+        <div class="resizer"></div>
+
+        <div class="panel">
+          Panel 3
+        </div>
+      </div>
+      <div class="resizer"></div>
+
+      <div class="panel">
+        Panel 4
+      </div>
+    </div> -->
+  </main>
+
+  <script type="module" src="./src/main.mjs"></script>
 </body>
 </html>

@@ -1,13 +1,20 @@
 import { app, BrowserWindow, Menu } from 'electron';
 import path from 'path';
+import fs from 'fs';
 
-import { createWindow } from './src/mainwindow.js';
+import { createWindow } from './src/window.mjs';
 
 global.path = {
-  root:   path.join(import.meta.dirname),
-  src:    path.join(import.meta.dirname, 'src'),
-  public: path.join(import.meta.dirname, 'public')
+  root:     path.join(import.meta.dirname),
+  src:      path.join(import.meta.dirname, 'src'),
+  public:   path.join(import.meta.dirname, 'public'),
+  plugins:  path.join(import.meta.dirname, 'plugins'),
+  themes:   path.join(import.meta.dirname, 'themes'),
 };
+
+if (!fs.existsSync(global.path.plugins)) {
+  fs.mkdirSync(global.path.plugins, { recursive: true });
+}
 
 Menu.setApplicationMenu(null);
 

@@ -2,7 +2,7 @@
   "name": "factoryui",
   "version": "1.0.0",
   "description": "",
-  "main": "app.js",
+  "main": "app.mjs",
   "scripts": {
     "start": "electron-forge start",
     "package": "electron-forge package",

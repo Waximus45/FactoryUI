@@ -1,0 +1,17 @@
+{
+  "name": "Dark+ (default dark)",
+  "colors": {
+    "editor.background": "#1e1e1e",
+
+    "titleBar.activeBackground": "#3c3c3c",
+    "titleBar.activeForeground": "#cccccc",
+    "titleBar.hoverBackground": "rgba(255, 255, 255, 0.1)",
+    "titleBar.hoverForeground": "#ffffff",
+    "titleBar.inactiveBackground": "#3c3c3c",
+    "titleBar.inactiveForeground": "rgba(204, 204, 204, 0.6)",
+    "titleBar.selectionBorderRadius": "5px",
+
+    "editor.sash.hover": "#007acc",
+    "editor.sash.line": "#2b2b2b"
+  }
+}

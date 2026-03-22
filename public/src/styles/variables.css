@@ -1,0 +1,15 @@
+:root {
+  --titleBar-buttonWidth: 45px;
+  --titleBar-buttonHeight: 100%;
+  --titleBar-buttonRadius: 0px;
+  --titleBar-buttonMargin: 0px;
+  --titleBar-iconSize: 16px;
+}
+
+[data-ui-style='round'] {
+  --titleBar-buttonWidth: 28px;
+  --titleBar-buttonHeight: 28px;
+  --titleBar-buttonRadius: 50%;
+  --titleBar-buttonMargin: 0 4px;
+  --titleBar-iconSize: 12px;
+}

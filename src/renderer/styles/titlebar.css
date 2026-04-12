@@ -1,0 +1,49 @@
+.app-titlebar {
+  flex: 0 0 auto;
+
+  display: flex;
+  flex-direction: row;
+
+  /* width: 100%; */
+  height: 30px;
+
+  align-items: center;
+
+  user-select: none;
+  -webkit-app-region: drag;
+
+  button {
+    height: 100%;
+
+    -webkit-app-region: none;
+
+    transition: all 0.3s;
+  }
+
+  .menubar, .title, .controls {
+    display: flex;
+    direction: row;
+    height: 100%;
+    align-items: center;
+  }
+
+  .menubar {
+    margin-right: auto;
+
+    .menu {
+      margin: 0 5px;
+    }
+  }
+
+  .controls {
+    margin-left: auto;
+
+    .control {
+      width: 50px;
+    }
+
+    #close:hover {
+      background: red;
+    }
+  }
+}

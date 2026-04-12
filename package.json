@@ -2,19 +2,22 @@
   "name": "factoryui",
   "version": "1.0.0",
   "description": "",
-  "main": "app.mjs",
+  "main": "src/main/main.ts",
   "scripts": {
     "start": "electron-forge start",
     "package": "electron-forge package",
     "make": "electron-forge make"
   },
   "keywords": [],
-  "author": "",
+  "author": "Waximus45",
   "license": "MIT",
   "type": "module",
   "devDependencies": {
     "@electron-forge/cli": "^7.11.1",
-    "electron": "^41.0.2"
+    "@types/node": "^25.5.0",
+    "electron": "^41.0.2",
+    "ts-loader": "^9.5.4",
+    "typescript": "^6.0.2"
   },
   "dependencies": {
     "@vscode/codicons": "^0.0.45"

@@ -1,7 +1,15 @@
-import { app, BrowserWindow, Menu } from "electron";
+import { app, BrowserWindow, ipcMain, Menu } from "electron";
 import path from "node:path";
+import { setupThemeHandlers, setupWindowHandlers } from "./handlers.ts";
+import store from "./store.ts";
 
-const __dirname = import.meta.dirname;
+
+store.paths.set('root',     path.join(import.meta.dirname,      '../../'));
+store.paths.set('main',     path.join(store.paths.get('root'),  'src/main/'));
+store.paths.set('preload',  path.join(store.paths.get('root'),  'src/preload/'));
+store.paths.set('renderer', path.join(store.paths.get('root'),  'src/renderer/'));
+store.paths.set('themes',   path.join(store.paths.get('root'),  'themes/'));
+
 
 function createWindow() {
 
@@ -9,10 +17,15 @@ function createWindow() {
     frame: false,
     width: 800,
     height: 600,
-    webPreferences: {}
+    webPreferences: {
+      preload: path.join(store.paths.get('preload'), 'main.js')
+    }
   });
 
-  win.loadFile(path.join(__dirname, '../renderer/index.html'));
+  setupThemeHandlers();
+  setupWindowHandlers(win);
+
+  win.loadFile(path.join(store.paths.get('renderer'), 'index.html'));
 
   win.webContents.openDevTools();
 }
@@ -23,7 +36,6 @@ app.whenReady()
   .then(() => {
 
     createWindow();
-
     app.on('activate', () => {
 
       if (BrowserWindow.getAllWindows().length === 0)

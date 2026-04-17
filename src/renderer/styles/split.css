@@ -1,0 +1,15 @@
+.split {
+  flex: 1 1 auto;
+  display: flex;
+
+  .vsplit {
+    flex-direction: row;
+  }
+  .hsplit {
+    flex-direction: column;
+  }
+
+  > :not(.resizer) {
+    flex: 1 1 0;
+  }
+}

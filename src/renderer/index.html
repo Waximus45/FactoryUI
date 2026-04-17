@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>FactoryUI</title>
 
-  <link rel="stylesheet" href="styles/main.css">
+  <link rel="stylesheet" href="./styles/main.css">
 </head>
 <body>
   <header class="app-titlebar" id="frame">
@@ -14,16 +14,25 @@
       <button class="menu" id="edit">Edit</button>
       <button class="menu" id="view">View</button>
       <button class="menu" id="run">Run</button>
+      <button class="menu" id="help">Help</button>
     </div>
     <div class="title">
       <span>FactoryUI</sspan>
     </div>
     <div class="controls">
-      <button class="control" id="minimize"><i class="codicon codicon-chrome-minimize"></i></button>
-      <button class="control" id="maximize"><i class="codicon codicon-chrome-maximize"></i></button>
-      <button class="control" id="close"><i class="codicon codicon-chrome-close"></i></button>
+      <button class="control minimize"><i class="codicon codicon-chrome-minimize"></i></button>
+      <button class="control maximize"><i class="codicon codicon-chrome-maximize"></i></button>
+      <button class="control close"><i class="codicon codicon-chrome-close"></i></button>
     </div>
   </header>
-  <main class="app-content" id="app"></main>
+  <main class="app-content" id="app">
+    <div class="split hsplit">
+      <div class="project"></div>
+      <div class="resizer"></div>
+      <div class="node-editor"></div>
+    </div>
+  </main>
+
+  <script type="module" src="./scripts/main.mjs"></script>
 </body>
 </html>

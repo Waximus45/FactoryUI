@@ -6,11 +6,11 @@ class GlbPaths {
 }
 
 interface GlbStore extends Object {
-  paths : GlbPaths
+  path : GlbPaths
 }
 
 const store : GlbStore = {
-  paths: new GlbPaths
+  path: new GlbPaths
 };
 
 Object.seal(store);

@@ -1,14 +1,12 @@
 import { app, BrowserWindow, ipcMain, Menu } from "electron";
 import path from "node:path";
-import { setupThemeHandlers, setupWindowHandlers } from "./handlers.ts";
+import { setupHandlers } from "./handlers.ts";
 import store from "./store.ts";
 
 
-store.paths.set('root',     path.join(import.meta.dirname,      '../../'));
-store.paths.set('main',     path.join(store.paths.get('root'),  'src/main/'));
-store.paths.set('preload',  path.join(store.paths.get('root'),  'src/preload/'));
-store.paths.set('renderer', path.join(store.paths.get('root'),  'src/renderer/'));
-store.paths.set('themes',   path.join(store.paths.get('root'),  'themes/'));
+store.path.set('root',    path.join(import.meta.dirname,     '..', '..'));
+store.path.set('src',     path.join(store.path.get('root'),  'src'));
+store.path.set('themes',  path.join(store.path.get('root'),  'themes'));
 
 
 function createWindow() {
@@ -18,14 +16,13 @@ function createWindow() {
     width: 800,
     height: 600,
     webPreferences: {
-      preload: path.join(store.paths.get('preload'), 'main.js')
+      preload: path.join(store.path.get('src'), 'preload', 'main.js')
     }
   });
 
-  setupThemeHandlers();
-  setupWindowHandlers(win);
+  setupHandlers(win);
 
-  win.loadFile(path.join(store.paths.get('renderer'), 'index.html'));
+  win.loadFile(path.join(store.path.get('src'), 'renderer', 'index.html'));
 
   win.webContents.openDevTools();
 }
@@ -38,13 +35,11 @@ app.whenReady()
     createWindow();
     app.on('activate', () => {
 
-      if (BrowserWindow.getAllWindows().length === 0)
-        createWindow();
+      if (BrowserWindow.getAllWindows().length === 0) createWindow();
     });
   });
 
 app.on('window-all-closed', () => {
 
-  if (process.platform !== 'darwin')
-    app.quit();
+  if (process.platform !== 'darwin') app.quit();
 });
